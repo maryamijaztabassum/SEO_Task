@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI SEO Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI SEO Content Generator</h1>
+            <p>Produce production-ready metadata, keyphrases, and configurations with deep structural compliance.</p>
+        </header>
+
+        <div class="grid">
+            <!-- Data Inputs -->
+            <section class="card">
+                <h2>Product Profile</h2>
+                <form id="seoForm">
+                    <div class="form-group">
+                        <label for="productId">Product ID / SKU</label>
+                        <input type="text" id="productId" placeholder="e.g., PROD-7721X" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="brand">Brand Identity</label>
+                        <input type="text" id="brand" placeholder="e.g., VentureGear" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Product Public Title</label>
+                        <input type="text" id="title" placeholder="e.g., Weatherproof Tactical Backpack" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category Schema</label>
+                        <input type="text" id="category" placeholder="e.g., Gear / Travel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Core Copy / Description</label>
+                        <textarea id="description" rows="6" placeholder="Provide details on target use case, dimensions, materials, or distinctive value metrics..." required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn">Generate Optimization Engine</button>
+                </form>
+            </section>
+
+            <!-- Data Outputs -->
+            <section class="card">
+                <h2>Optimization Assets</h2>
+                <div id="loading" class="hidden">Synthesizing SEO metadata structure...</div>
+                
+                <div id="outputContent" class="hidden">
+                    <div class="output-item">
+                        <div style="display: flex; align-items: center;">
+                            <label>Product Context Key</label>
+                        </div>
+                        <div class="value-box" id="outProductId"></div>
+                    </div>
+                    
+                    <div class="output-item">
+                        <div style="display: flex; align-items: center;">
+                            <label>Focus Keyphrase</label>
+                        </div>
+                        <div class="value-box highlight" id="outKeyphrase"></div>
+                    </div>
+
+                    <div class="output-item">
+                        <div style="display: flex; align-items: center;">
+                            <label>Meta Title</label>
+                        </div>
+                        <div class="value-box" id="outMetaTitle"></div>
+                    </div>
+
+                    <div class="output-item">
+                        <div style="display: flex; align-items: center; width: 100%;">
+                            <label>Meta Description</label>
+                            <span id="charCount" class="badge">0 chars</span>
+                        </div>
+                        <div class="value-box" id="outMetaDesc"></div>
+                    </div>
+
+                    <div class="output-item">
+                        <div style="display: flex; align-items: center;">
+                            <label>Target Search Keywords</label>
+                        </div>
+                        <div class="pill-container" id="outKeywords"></div>
+                    </div>
+
+                    <div class="output-item">
+                        <div style="display: flex; align-items: center;">
+                            <label>System Indexes / Tags</label>
+                        </div>
+                        <div class="pill-container" id="outTags"></div>
+                    </div>
+
+                    <div class="output-item">
+                        <div style="display: flex; align-items: center;">
+                            <label>Asset Image File Naming String</label>
+                        </div>
+                        <div class="value-box code-style" id="outImageNaming"></div>
+                    </div>
+                </div>
+                
+                <div id="placeholderText" class="placeholder">
+                    Fill out the product profile configuration requirements on the left to review parsed SEO output structures.
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
